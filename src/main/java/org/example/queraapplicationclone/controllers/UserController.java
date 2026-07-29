@@ -1,6 +1,7 @@
 package org.example.queraapplicationclone.controllers;
 
 import org.example.queraapplicationclone.dtos.UserDTO;
+import org.example.queraapplicationclone.models.Question;
 import org.example.queraapplicationclone.models.User;
 import org.example.queraapplicationclone.services.UserService;
 import org.springframework.http.ResponseEntity;
@@ -42,4 +43,14 @@ public class UserController {
 
         return userService.followTag(userId, tagId);
     }
+
+    @GetMapping("/{userId}/feed")
+    public ResponseEntity<List<Question>> getQuestions(@PathVariable Long userId,
+                                                       @RequestParam(defaultValue = "0") int page,
+                                                       @RequestParam(defaultValue = "10") int size
+                                                       ){
+
+        return userService.getUserFeed(userId, page, size);
+    }
+
 }

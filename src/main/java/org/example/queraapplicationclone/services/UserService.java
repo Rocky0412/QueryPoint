@@ -2,27 +2,35 @@ package org.example.queraapplicationclone.services;
 
 
 import org.example.queraapplicationclone.dtos.UserDTO;
+import org.example.queraapplicationclone.models.Question;
 import org.example.queraapplicationclone.models.Tag;
 import org.example.queraapplicationclone.models.User;
+import org.example.queraapplicationclone.repositories.QuestionsRepository;
 import org.example.queraapplicationclone.repositories.TagRepository;
 import org.example.queraapplicationclone.repositories.UserRepository;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PutMapping;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
     private final TagRepository tagRepository;
+    private final QuestionsRepository questionsRepository;
 
-    public UserService(UserRepository userRepository, TagRepository tagRepository) {
+    public UserService(UserRepository userRepository, TagRepository tagRepository, QuestionsRepository questionsRepository) {
         this.userRepository = userRepository;
         this.tagRepository = tagRepository;
+        this.questionsRepository = questionsRepository;
     }
 
     public ResponseEntity<List<User>> getAllUsers() {
@@ -63,6 +71,16 @@ public class UserService {
         userRepository.save(followedUser);
         return ResponseEntity.status(HttpStatus.CREATED).body("User followed successfully");
     }
+    public ResponseEntity<List<Question>> getUserFeed(Long userId,int page, int size) {
+        Optional<User> user = userRepository.findById(userId);
+        Set<Long> followedTags = user.get().getFollowedTags().stream()
+                .map(Tag::getId).collect(Collectors.toSet());
 
+        List<Question> questions = questionsRepository.
+                findQuestionByTagsId(followedTags, PageRequest.of(page,size)).getContent();
+
+        return ResponseEntity.ok(questions);
+
+    }
 
 }

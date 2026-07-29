@@ -2,6 +2,7 @@ package org.example.queraapplicationclone.controllers;
 
 import org.example.queraapplicationclone.dtos.AnswerDTO;
 import org.example.queraapplicationclone.models.Answer;
+import org.example.queraapplicationclone.models.Question;
 import org.example.queraapplicationclone.repositories.AnswerRepository;
 import org.example.queraapplicationclone.services.AnswerService;
 import org.springframework.http.HttpStatus;
@@ -50,6 +51,7 @@ public class AnswerController {
         return newAnswer.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
+
 
 
 
