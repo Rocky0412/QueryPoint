@@ -63,4 +63,8 @@ public class CommentService {
         commentRepository.save(newComment);
         return Optional.of(newComment);
     }
+
+    public  void deleteComment(Long commentId) {
+        commentRepository.deleteById(commentId);
+    }
 }

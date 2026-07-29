@@ -25,18 +25,19 @@ public class AnswerService {
         this.questionsRepository = questionsRepository;
     }
 
-   List<Answer> findById(Long questionId, int page, int size) {
+  public List<Answer> findById(Long questionId, int page, int size) {
         return answerRepository.findByQuestionId(questionId, PageRequest.of(page,size)).getContent();
    }
 
-   Optional<Answer> findById(Long answerId) {
+   public Optional<Answer> findById(Long answerId) {
         return answerRepository.findById(answerId);
    }
 
-   void deleteById(Long answerId) {
+   public void deleteById(Long answerId) {
         answerRepository.deleteById(answerId);
    }
-   Optional<Answer> create(AnswerDTO answer) {
+
+   public Optional<Answer> createAnswer(AnswerDTO answer) {
       Answer newAnswer = new Answer();
       newAnswer.setAnswerText(answer.getContent());
       newAnswer.setQuestion(questionsRepository.findById(answer.getQuestionId()).get());

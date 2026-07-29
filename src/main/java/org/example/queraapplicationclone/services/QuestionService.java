@@ -26,7 +26,7 @@ public class QuestionService {
         this.userRepository = userRepository;
         this.tagRepository = tagRepository;
     }
-    Optional<Question> findById(long id) {
+   public Optional<Question> findById(long id) {
         return questionsRepository.findById(id);
     }
 
@@ -40,7 +40,7 @@ public class QuestionService {
     public List<Question>  getQuestions(int  offset, int limit) {
         return questionsRepository.findAll(PageRequest.of(offset,limit)).getContent();
     }
-    public Question createQuestion(QuestionDTO question) {
+    public Question createQuestion( QuestionDTO question) {
 
         Question newQuestion = Question
                 .builder()
