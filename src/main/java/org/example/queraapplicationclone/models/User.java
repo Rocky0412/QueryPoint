@@ -15,6 +15,7 @@ import java.util.Set;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class User extends BaseModel {
     @Column(nullable = false, unique = true)
     private String username;
@@ -30,5 +31,9 @@ public class User extends BaseModel {
 
     @OneToMany(mappedBy = "user",cascade = CascadeType.ALL)
     List<Question> questions = new ArrayList<>();
+    @OneToMany(mappedBy = "user",cascade = CascadeType.ALL,fetch = FetchType.LAZY)
+    private Set<Comment> comments;
+    @OneToMany(mappedBy = "user",cascade = CascadeType.ALL,fetch = FetchType.LAZY)
+    private  List<Answer> answers = new ArrayList<>();
 
 }

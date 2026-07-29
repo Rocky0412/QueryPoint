@@ -16,6 +16,8 @@ import java.util.Set;
 public class Comment extends BaseModel {
 
     private String commentText;
+    @ManyToMany
+    private Set<User> users = new HashSet<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "answer_id")
@@ -30,13 +32,9 @@ public class Comment extends BaseModel {
     @OneToMany(mappedBy = "parentComment", fetch = FetchType.LAZY)
     private List<Comment> replies;
 
-    @ManyToMany
-    @JoinTable(
-            name = "Comment_likes_by",
-            joinColumns = @JoinColumn(name = "comment_id"),
-            inverseJoinColumns = @JoinColumn(name="user_id")
-    )
-    Set<User> likesBy= new HashSet<>();
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
 
 
 

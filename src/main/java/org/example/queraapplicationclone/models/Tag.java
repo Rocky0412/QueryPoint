@@ -1,9 +1,6 @@
 package org.example.queraapplicationclone.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.HashSet;
@@ -18,7 +15,9 @@ import java.util.Set;
 public class Tag extends BaseModel {
 
 
-
+    private String tagName;
     @ManyToMany(mappedBy = "followedTags")
     private Set<User> followers = new HashSet<>();
+    @ManyToMany(mappedBy = "tags")
+    private Set<Question> questions = new HashSet<>();
 }

@@ -25,6 +25,10 @@ public class Answer extends BaseModel {
     @OneToMany(mappedBy = "answer", fetch = FetchType.LAZY)
     List<Comment> comments = new ArrayList<>();
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="user_id")
+    private User  user;
+
     @ManyToMany
     @JoinTable(
             name = "likes_by",
