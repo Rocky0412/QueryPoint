@@ -16,21 +16,30 @@ public class TagService {
     public TagService(TagRepository tagRepository) {
         this.tagRepository = tagRepository;
     }
-    List<Tag> getTags() {
+
+
+    public List<Tag> getTags() {
         return tagRepository.findAll();
     }
-     Tag getTag(long id) {
+
+
+     public Tag getTag(long id) {
         return tagRepository.findById(id).orElse(null);
      }
-     Tag crateTag(TagDTO tagDTO) {
+
+    public Tag createTag(TagDTO tagDTO) {
         Tag newTag = Tag
                 .builder()
                 .tagName(tagDTO.getTagName())
                 .build();
-        return tagRepository.save(newTag);
+        tagRepository.save(newTag);
+        return newTag;
      }
 
-     void deleteTag(long id) {
+    public void deleteTag(long id) {
         tagRepository.deleteById(id);
      }
+
+
+
 }
